@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agente Comunal: prepara borradores de actas y documentos para la Junta de Acción Comunal Llanadas Centro con apoyo de IA y revisión humana.">
+  <title>Agente Comunal · JAC Llanadas Centro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2314532d'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='26'%20font-weight='bold'%20fill='%23fffdf8'%20text-anchor='middle'%3EAC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-api="off">
+  <div class="public-demo-banner">Demo en línea en modo manual · sin clave de IA · usa «Generar prompt para IA» y pégalo en tu asistente · <a href="guia.html">Guía para evaluar →</a></div>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" id="brand-home" aria-label="Ir al inicio de Agente Comunal">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span class="brand-text">
+          <strong>Agente Comunal</strong>
+          <small>JAC Llanadas Centro · Chaguaní</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="badge-ai" title="Los documentos se preparan con apoyo de inteligencia artificial">Hecho con IA</span>
+        <button class="btn btn-ghost btn-sm" id="btn-settings" type="button" aria-label="Ajustes de IA">⚙ <span class="settings-label">Ajustes</span></button>
+        <button class="btn btn-ghost btn-sm" id="btn-help" type="button">Guía rápida</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1">
+    <ol class="steps hidden" id="global-steps" aria-label="Pasos del proceso">
+      <li data-step="1"><span class="step-num">1</span><span>Tus notas</span></li>
+      <li data-step="2"><span class="step-num">2</span><span>Apoyo de IA</span></li>
+      <li data-step="3"><span class="step-num">3</span><span>Revisión y descarga</span></li>
+    </ol>
+
+    <!-- ===================== INICIO ===================== -->
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Herramienta para la Junta de Acción Comunal</p>
+          <h1 id="home-title" tabindex="-1">De tus notas a un borrador de acta, sin inventar datos.</h1>
+          <p class="lead">Pega tus notas. La IA completa los datos, redacta el borrador y te deja pedir cambios. Tú revisas y decides.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-create">Crear un acta</button>
+            <button type="button" class="btn btn-secondary" id="hero-demo">Probar con caso ficticio</button>
+            <button type="button" class="btn btn-ghost" id="hero-guide">Ver guía rápida</button>
+          </div>
+          <p class="hero-note">Con una IA conectada, el agente hace el trabajo pesado. Sin API, puedes copiar el prompt a tu asistente. La app no guarda tus datos.</p>
+        </div>
+        <aside class="hero-card" aria-label="Resumen del flujo">
+          <p class="hero-card-label">En 4 pasos</p>
+          <ol class="mini-flow">
+            <li><span>1</span> Elige el documento.</li>
+            <li><span>2</span> Pega tus notas.</li>
+            <li><span>3</span> La IA completa y redacta.</li>
+            <li><span>4</span> Revisa, ajusta y descarga.</li>
+          </ol>
+          <div class="hero-card-foot">
+            <strong>Dos modos</strong>
+            <span>Copia el prompt o usa la IA conectada. La clave se configura en el servidor.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="privacy-strip">
+        <span class="privacy-icon" aria-hidden="true">🔒</span>
+        <p><strong>Privacidad primero.</strong> No escribas cédulas, teléfonos, correos, direcciones particulares ni firmas. En modo conectado, el texto se envía al proveedor de IA configurado. Usa cargos y datos ficticios para las demostraciones.</p>
+      </div>
+
+      <section class="section" aria-labelledby="templates-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Biblioteca de plantillas</p>
+            <h2 id="templates-title">¿Qué necesitas preparar?</h2>
+          </div>
+          <p class="section-note">Empieza por el acta: es la función principal de esta versión.</p>
+        </div>
+        <div class="template-grid" id="template-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="how-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cómo funciona</p>
+            <h2 id="how-title">La IA hace el borrador. Tú lo verificas.</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-num">1</span>
+            <h3>Pega tus notas</h3>
+            <p>No necesitas llenar formularios. Pega el texto de la reunión o un resumen, aunque esté desordenado.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-num">2</span>
+            <h3>La IA completa</h3>
+            <p>Extrae fecha, lugar, agenda, decisiones y compromisos. Si falta algo, te pregunta o lo deja pendiente.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-num">3</span>
+            <h3>Redacta y ajusta</h3>
+            <p>Genera el borrador y acepta cambios en lenguaje natural: «hazlo más breve», «separa los compromisos».</p>
+          </article>
+          <article class="info-card">
+            <span class="info-num">4</span>
+            <h3>Tú revisas</h3>
+            <p>Verificas los datos con la lista de chequeo, corriges lo necesario y descargas. La Junta decide.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section limits" aria-labelledby="limits-title">
+        <div>
+          <p class="eyebrow">Límites explícitos</p>
+          <h2 id="limits-title">Lo que esta herramienta no hace</h2>
+          <p class="section-note">La decisión y la firma siguen siendo de las personas competentes de la Junta.</p>
+        </div>
+        <ul class="limit-list">
+          <li>No aprueba, certifica, firma ni radica documentos.</li>
+          <li>No calcula quórum ni inventa asistentes, votaciones o compromisos.</li>
+          <li>No reemplaza la asesoría jurídica ni la contabilidad oficial.</li>
+          <li>No guarda tus documentos ni envía información desde esta página.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- ===================== FORMULARIO ===================== -->
+    <section id="view-compose" class="view hidden" aria-labelledby="compose-title">
+      <div class="view-head">
+        <button class="back-link" type="button" data-back="home">← Volver al inicio</button>
+      </div>
+      <div class="compose-grid">
+        <div class="compose-main">
+          <div class="title-row">
+            <h1 id="compose-title" tabindex="-1">Acta de reunión</h1>
+            <span class="tag" id="compose-tag">Esencial</span>
+          </div>
+          <p class="lead-sm" id="compose-intro"></p>
+
+          <div class="demo-box hidden" id="demo-box">
+            <div>
+              <strong>¿Quieres probar sin datos reales?</strong>
+              <span>Carga un caso ficticio. Quedará marcado como demostración.</span>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-sm btn-secondary" data-demo="complete">T1 · Notas completas</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-demo="incomplete">T2 · Datos incompletos</button>
+            </div>
+          </div>
+
+          <div class="banner banner-demo hidden" id="demo-banner" role="status"></div>
+          <div class="banner banner-ai hidden" id="ai-analysis" role="status"></div>
+
+          <form id="doc-form" novalidate>
+            <div class="form-fields" id="form-fields"></div>
+
+            <div class="form-error hidden" id="form-error" role="alert"></div>
+
+            <div class="banner banner-warn hidden" id="privacy-warning" role="alert">
+              <div class="banner-head"><span aria-hidden="true">⚠️</span><strong>Posible dato personal detectado</strong></div>
+              <p id="privacy-warning-text"></p>
+              <label class="check-inline"><input type="checkbox" id="privacy-ack"> Entiendo y deseo continuar.</label>
+            </div>
+
+            <div class="ai-progress hidden" id="ai-progress" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="ai-progress-text">La IA está trabajando…</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-generate">Generar prompt para IA →</button>
+              <button type="button" class="btn btn-ghost hidden" id="btn-manual-mode">Prefiero copiar el prompt</button>
+              <button type="button" class="btn btn-ghost" id="btn-clear">Limpiar formulario</button>
+            </div>
+            <p class="form-note" id="required-note"></p>
+          </form>
+        </div>
+
+        <aside class="compose-side">
+          <div class="side-card">
+            <h2>Ten a la mano</h2>
+            <ul class="side-list">
+              <li>Las notas o el borrador de la reunión.</li>
+              <li>La convocatoria, si existe.</li>
+              <li>El registro de asistencia o quórum, sin datos personales.</li>
+              <li>Los soportes de cifras o compromisos.</li>
+            </ul>
+          </div>
+          <div class="side-card side-card-warn">
+            <h2>Regla de oro</h2>
+            <p>Si no tienes un dato, déjalo vacío. La IA debe preguntarlo o marcarlo como <code>[PENDIENTE DE CONFIRMAR]</code>. No lo completes de memoria.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== PROMPT ===================== -->
+    <section id="view-prompt" class="view hidden" aria-labelledby="prompt-title">
+      <div class="view-head">
+        <button class="back-link" type="button" data-back="compose">← Cambiar datos</button>
+      </div>
+      <h1 id="prompt-title" tabindex="-1">Paso 2 · Genera el borrador</h1>
+      <p class="lead-sm" id="prompt-lead">Copia el prompt en tu asistente de IA. Cuando tengas la respuesta, pégala abajo para revisarla en Agente Comunal.</p>
+
+      <div class="prompt-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="prompt-heading">1. Copia el prompt</h2>
+            <span class="tag tag-neutral" id="prompt-tag">Sin claves API</span>
+          </div>
+          <div class="prompt-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-prompt">Copiar prompt</button>
+            <a class="btn btn-secondary btn-sm" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
+            <a class="btn btn-secondary btn-sm" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude ↗</a>
+          </div>
+
+          <div class="banner banner-info hidden" id="missing-box" role="status">
+            <strong>La IA deberá preguntar por:</strong>
+            <p id="missing-list"></p>
+          </div>
+
+          <label class="sr-only" for="prompt-output">Prompt generado</label>
+          <textarea id="prompt-output" class="prompt-box" readonly spellcheck="false"></textarea>
+          <p class="mini-help" id="prompt-help">Pega el prompt en tu asistente. Si hace preguntas, respóndelas con los datos que tengas. Si no los tienes, pídele que los marque como pendientes.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="agent-title">2. Pega la respuesta</h2>
+            <span class="tag tag-neutral" id="mode-tag">Modo copiar/pegar</span>
+          </div>
+
+          <div id="chat-panel" class="chat-panel hidden">
+            <div class="chat-top">
+              <div>
+                <strong id="chat-agent-name">Agente IA</strong>
+                <span id="chat-provider" class="chat-provider"></span>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" id="btn-chat-reset">Reiniciar</button>
+            </div>
+            <p class="chat-privacy">Al conversar, el texto se envía al proveedor de IA configurado en el servidor. No incluyas datos personales.</p>
+            <div id="chat-transcript" class="chat-transcript" aria-label="Conversación con el agente"></div>
+            <p id="chat-status" class="sr-only" role="status" aria-live="polite"></p>
+            <div id="chat-start">
+              <button type="button" class="btn btn-primary btn-block" id="btn-chat-start">Iniciar conversación con IA</button>
+              <p class="mini-help">El agente recibirá el prompt de la izquierda. Si necesita datos, te preguntará aquí.</p>
+            </div>
+            <form id="chat-form" class="chat-form hidden">
+              <label class="sr-only" for="chat-input">Mensaje para el agente</label>
+              <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Responde o pide ajustes…"></textarea>
+              <button type="submit" class="btn btn-primary" id="btn-chat-send">Enviar</button>
+            </form>
+            <div class="inline-warn hidden" id="chat-error" role="alert">
+              <span id="chat-error-text"></span>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-chat-retry">Reintentar</button>
+            </div>
+          </div>
+
+          <details id="manual-details" class="manual-details" open>
+            <summary id="manual-summary">Respuesta de la IA</summary>
+            <div class="manual-body">
+              <label for="ai-response" class="field-label">Respuesta de la IA</label>
+              <textarea id="ai-response" class="response-box" rows="14" placeholder="Pega aquí el borrador que generó ChatGPT, Gemini o Claude..."></textarea>
+              <p class="inline-warn hidden" id="response-privacy"></p>
+              <div class="form-error hidden" id="response-error" role="alert"></div>
+              <button type="button" class="btn btn-primary btn-block" id="btn-review">Revisar borrador →</button>
+              <p class="mini-help">Aquí solo pegas el texto. Podrás editarlo y resaltar los pendientes en el siguiente paso.</p>
+              <p class="mini-help hidden" id="manual-api-hint">¿Quieres usar la IA conectada? <button type="button" class="link-btn" id="btn-settings-inline">Configurar IA</button>.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== REVISIÓN ===================== -->
+    <section id="view-review" class="view hidden" aria-labelledby="review-title">
+      <div class="view-head">
+        <button class="back-link" id="review-back" type="button" data-back="prompt">← Volver al prompt</button>
+      </div>
+
+      <div class="review-head">
+        <div>
+          <p class="eyebrow">Paso 3</p>
+          <h1 id="review-title" tabindex="-1">Revisa y exporta el borrador</h1>
+          <p class="lead-sm">Este texto es una propuesta. Corrige lo que haga falta y verifica cada dato con las notas y registros de la Junta.</p>
+        </div>
+        <span class="status-pill">Borrador · sin aprobar</span>
+      </div>
+
+      <div class="banner banner-warn" role="note">
+        <strong>No está aprobado ni firmado.</strong> La aprobación se realiza fuera de esta herramienta, conforme al procedimiento de la Junta.
+      </div>
+
+      <div class="banner banner-ai hidden" id="ai-review-summary" role="status"></div>
+      <div class="banner banner-warn hidden" id="review-privacy"></div>
+
+      <section class="ai-edit-panel hidden" id="ai-edit-panel">
+        <div class="panel-head">
+          <h2>Ajustar con IA</h2>
+          <span class="tag tag-connected">Agente</span>
+        </div>
+        <p class="mini-help">Pide un cambio concreto: «hazlo más breve», «separa mejor los compromisos» o «agrega el dato que te indico».</p>
+        <form id="ai-edit-form" class="ai-edit-form">
+          <label class="sr-only" for="ai-edit-instruction">Cambio solicitado</label>
+          <input id="ai-edit-instruction" type="text" maxlength="2000" autocomplete="off" placeholder="Ej.: hazlo más breve y ordena los compromisos en una lista">
+          <button type="submit" class="btn btn-primary" id="btn-ai-edit">Aplicar cambio</button>
+        </form>
+        <div class="settings-status" id="ai-edit-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="doc-toolbar" role="toolbar" aria-label="Acciones del documento">
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-highlight">Resaltar pendientes</button>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-copy-doc">Copiar</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-download">Descargar .txt</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-print" title="Guardar como PDF con un bloque de firmas">PDF para firmar</button>
+      </div>
+
+      <p class="mini-help" id="pdf-help">El botón <strong>PDF para firmar</strong> abre el diálogo de impresión: elige <strong>Guardar como PDF</strong>. El PDF incluye un bloque de firmas al final. No es una firma digital certificada; la Junta firma fuera de la herramienta.</p>
+
+      <div class="pending-summary hidden" id="pending-summary" role="status"></div>
+
+      <div class="doc-body" id="doc-body" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="review-title"></div>
+
+      <section class="signature-block" id="signature-block" aria-hidden="true">
+        <div class="signature-head">
+          <p class="signature-org">Junta de Acción Comunal Llanadas Centro · Chaguaní, Cundinamarca</p>
+          <h2 class="signature-title">Firmas de aprobación</h2>
+          <p class="signature-meta">Documento: <span id="signature-doc-type">Acta</span> · Fecha del documento: <span id="signature-doc-date">____</span> · Fecha de aprobación: ____________________</p>
+        </div>
+        <div class="signature-grid">
+          <div class="signature-item">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span class="signature-role">Presidencia</span>
+            <span class="signature-small">Nombre y firma</span>
+          </div>
+          <div class="signature-item">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span class="signature-role">Secretaría</span>
+            <span class="signature-small">Nombre y firma</span>
+          </div>
+          <div class="signature-item">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span class="signature-role">Revisó / aprobó</span>
+            <span class="signature-small">Nombre, cargo y firma</span>
+          </div>
+        </div>
+        <p class="signature-note">Este documento es un borrador preparado con apoyo de inteligencia artificial. Las firmas se completan fuera de la herramienta, por las personas competentes de la Junta. La IA no firma, no aprueba y no certifica.</p>
+        <p class="signature-ai">Hecho con IA.</p>
+      </section>
+
+      <div class="review-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Lista de verificación</h2>
+            <span class="progress-pill" id="checklist-progress">0 de 0</span>
+          </div>
+          <p class="mini-help">Marca cada punto después de comprobarlo. La aplicación no verifica los datos por ti.</p>
+          <div class="checklist" id="checklist"></div>
+        </section>
+        <aside class="panel">
+          <h2>Antes de compartirlo</h2>
+          <ul class="side-list">
+            <li>Confirma fecha, hora, lugar y quórum con los registros.</li>
+            <li>Separa propuestas de decisiones aprobadas.</li>
+            <li>Revisa que cada compromiso tenga responsable y fecha.</li>
+            <li>Retira o anonimiza datos personales antes de la evidencia.</li>
+            <li>Conserva la etiqueta «Hecho con IA».</li>
+          </ul>
+          <div class="callout">
+            <strong>La aprobación no ocurre aquí.</strong>
+            <p>Firma y radicación se realizan fuera de la herramienta, por las personas competentes.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="btn-new">Empezar otro documento</button>
+        <button type="button" class="btn btn-ghost" data-back="home">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Agente Comunal</strong> · Prototipo educativo IDACO · Módulo B · Grupo G7</p>
+      <p>JAC Llanadas Centro · Chaguaní, Cundinamarca · <span class="badge-ai badge-ai-sm">Hecho con IA</span></p>
+      <p class="footer-note">Los documentos son borradores. No sustituyen la aprobación, firma o radicación por parte de la Junta.</p>
+    </div>
+  </footer>
+
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <h2 id="help-title">Guía rápida de Agente Comunal</h2>
+      <button type="button" class="icon-btn" id="btn-help-close" aria-label="Cerrar">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="help-simple">
+        <strong>En palabras simples</strong>
+        <p>Tú pegas lo que pasó en la reunión. La IA lo ordena y escribe un borrador. La Junta lo lee, corrige y firma. La máquina no decide, no inventa y no firma.</p>
+      </div>
+
+      <ol class="help-steps">
+        <li>
+          <span aria-hidden="true">1</span>
+          <div>
+            <strong>Pega tus notas</strong>
+            <p>No necesitas llenar formularios. Pega el texto de la reunión, aunque esté desordenado.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">2</span>
+          <div>
+            <strong>La IA prepara el borrador</strong>
+            <p>Completa fecha, lugar, agenda, decisiones y compromisos. Lo que no sabe lo deja como pendiente.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">3</span>
+          <div>
+            <strong>Revisa y firma</strong>
+            <p>La Junta verifica, corrige y firma fuera de la app. Descarga el `.txt` o el PDF para firmar.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Lo que debes revisar</h3>
+      <ul class="help-list">
+        <li>Fecha, hora, lugar y quórum con la convocatoria o el registro.</li>
+        <li>Que las propuestas no aparezcan como decisiones aprobadas.</li>
+        <li>Que cada compromiso tenga responsable y fecha.</li>
+        <li>Que no haya cédulas, teléfonos, correos, firmas ni datos personales.</li>
+      </ul>
+
+      <h3>Lo que la IA no hace</h3>
+      <ul class="help-list">
+        <li>No inventa datos ni completa lo que no está en las notas.</li>
+        <li>No calcula el quórum ni las votaciones.</li>
+        <li>No aprueba, no firma y no radica.</li>
+        <li>No reemplaza la decisión de la Junta ni la asesoría jurídica.</li>
+      </ul>
+
+      <div class="help-pitch">
+        <h3>Para explicarlo en 30 segundos</h3>
+        <blockquote id="pitch-text">«Agente Comunal convierte las notas de una reunión en un borrador de acta. La IA ordena la información, completa los datos que encuentra y avisa lo que falta. La Junta revisa, corrige y firma fuera de la herramienta. La máquina no inventa datos, no aprueba y no firma.»</blockquote>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-pitch">Copiar explicación</button>
+      </div>
+
+      <div class="help-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-help-demo">Probar con un ejemplo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-help-settings">Configurar IA</button>
+      </div>
+
+      <h3>Privacidad</h3>
+      <p>La aplicación no guarda tus datos. En modo API, el texto se envía al proveedor de IA configurado; en modo externo, aplican las condiciones de ese proveedor. No incluyas datos personales.</p>
+
+      <details>
+        <summary>Para el equipo técnico: prompt maestro</summary>
+        <pre id="master-prompt"></pre>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="help-dialog settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title">Ajustes de IA</h2>
+      <button type="button" class="icon-btn" id="btn-settings-close" aria-label="Cerrar">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="banner banner-warn hidden" id="settings-unavailable">
+        <strong>El servidor local no está disponible.</strong>
+        <p>Los ajustes necesitan el servidor para guardar la clave. Abre la app con el acceso directo <strong>Agente Comunal</strong> o ejecuta <code>npm start</code> y abre <code>http://127.0.0.1:3000</code>. Si abriste <code>index.html</code> directamente, no se puede guardar desde aquí.</p>
+      </div>
+
+      <div class="banner banner-warn hidden" id="settings-local-only">
+        <strong>Ajustes deshabilitados.</strong>
+        <p>El servidor no escucha en localhost. Edita <code>.env</code> manualmente para configurar la IA.</p>
+      </div>
+
+      <form id="settings-form" novalidate>
+        <p class="settings-intro">Configura el proveedor y el modelo. La clave se envía solo al servidor local y se guarda en <code>.env</code>; no se guarda en el navegador.</p>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="settings-provider">Proveedor</label>
+            <select id="settings-provider">
+              <option value="venice">Venice AI (DeepSeek)</option>
+              <option value="deepseek">DeepSeek API oficial</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="gemini">Gemini</option>
+              <option value="compatible">Compatible con OpenAI</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="settings-model">Modelo</label>
+            <input id="settings-model" type="text" autocomplete="off" placeholder="deepseek-v4-1-flash-1017">
+            <p class="help" id="settings-model-help"></p>
+          </div>
+
+          <div class="field full">
+            <label for="settings-base-url">URL base <span class="settings-optional" id="settings-base-optional">(opcional)</span></label>
+            <input id="settings-base-url" type="url" autocomplete="off" placeholder="Se usa la URL por defecto del proveedor">
+            <p class="help" id="settings-base-help">Déjala vacía para usar la URL oficial. Si usas un proxy, escribe la URL completa.</p>
+          </div>
+
+          <div class="field full">
+            <label for="settings-api-key">Clave de API</label>
+            <input id="settings-api-key" type="password" autocomplete="new-password" placeholder="Pega tu clave">
+            <p class="help" id="settings-key-help">Se guarda en <code>.env</code> en este equipo. No se muestra de nuevo.</p>
+          </div>
+        </div>
+
+        <div class="settings-status" id="settings-status" role="status" aria-live="polite"></div>
+
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary" id="btn-settings-save">Guardar ajustes</button>
+          <button type="button" class="btn btn-secondary" id="btn-settings-test">Probar conexión</button>
+          <button type="button" class="btn btn-ghost settings-danger" id="btn-settings-disconnect">Quitar clave</button>
+        </div>
+
+        <p class="mini-help">Probar conexión usa la configuración guardada y consume unos tokens. No configures claves en equipos compartidos. En modo API, el texto de tus documentos se envía al proveedor.</p>
+      </form>
+
+      <div class="callout hidden" id="settings-static-help">
+        <strong>Configuración manual</strong>
+        <p>También puedes editar <code>.env</code> en la carpeta del proyecto siguiendo <code>docs/API.md</code>. La clave no debe compartirse.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap noscript">Agente Comunal necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</div>
+  </noscript>
+
+  <script src="js/templates.js"></script>
+  <script src="js/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

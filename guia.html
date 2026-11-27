@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía rápida · Agente Comunal · G7</title>
+  <style>
+    :root {
+      --ink: #17251e;
+      --muted: #4f5f56;
+      --line: #cfd8d1;
+      --brand: #14532d;
+      --brand-soft: #eef5ee;
+      --accent: #9a4b06;
+      --accent-soft: #fff8ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e9e6de;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.42;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10mm auto;
+      padding: 12mm 14mm;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(23,37,30,.14);
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: start;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--brand);
+      margin-bottom: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--brand);
+      font-size: 7.6pt;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 7.5pt;
+    }
+    h1 {
+      margin: 0 0 2px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21pt;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 9.6pt;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid #e2c39b;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 7.4pt;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      margin: 7px 0 2px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 8.6pt;
+      border: 1px solid var(--brand);
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--brand);
+    }
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      margin: 7px 0 8px;
+    }
+    .flow div {
+      flex: 1;
+      padding: 5px 6px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #f7faf7;
+      text-align: center;
+      font-size: 7.6pt;
+      line-height: 1.25;
+    }
+    .flow strong {
+      display: block;
+      color: var(--brand);
+      font-size: 8.2pt;
+    }
+    .flow span {
+      color: var(--accent);
+      font-size: 6.8pt;
+      font-weight: 800;
+    }
+    .arrow {
+      align-self: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 9pt;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 8mm;
+      margin-top: 2px;
+    }
+    h2 {
+      margin: 7px 0 4px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+      color: var(--brand);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12pt;
+      line-height: 1.2;
+    }
+    ol, ul {
+      margin: 2px 0 0 15px;
+      padding: 0;
+    }
+    li { margin-bottom: 3px; }
+    .check {
+      list-style: none;
+      margin-left: 0;
+    }
+    .check li {
+      position: relative;
+      padding-left: 15px;
+    }
+    .check li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--brand);
+      font-weight: 800;
+    }
+    .note {
+      margin: 7px 0 0;
+      padding: 6px 8px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 8.2pt;
+      line-height: 1.35;
+    }
+    .note strong { color: var(--accent); }
+    .links {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid var(--line);
+      font-size: 8pt;
+      color: var(--muted);
+    }
+    .links a { color: var(--brand); font-weight: 700; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 7.4pt;
+    }
+    .screen-only {
+      text-align: center;
+      margin-top: 6px;
+    }
+    .screen-only button {
+      padding: 8px 14px;
+      border: 1px solid var(--brand);
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @page { size: A4; margin: 12mm 14mm; }
+    @media print {
+      body { background: #fff; font-size: 9.7pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      .screen-only { display: none; }
+      h2, .flow, .note, .links { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <div>
+        <div class="brand"><span class="mark">AC</span> Guía rápida · IDACO · G7</div>
+        <h1>Agente Comunal</h1>
+        <p class="sub">Cómo probar el producto en 3 minutos · demo en línea en modo manual</p>
+      </div>
+      <span class="badge">● Hecho con IA</span>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://faz0u.github.io/agente-comunal-g7/">Abrir el producto →</a>
+      <a class="btn btn-secondary" href="https://faz0u.github.io/agente-comunal-g7/Ficha_Agente_Comunal_G7.pdf">Ver ficha (PDF)</a>
+      <a class="btn btn-secondary" href="https://faz0u.github.io/agente-comunal-g7/Evidencias_T1_T2_T5.pdf">Ver evidencias (PDF)</a>
+    </div>
+
+    <div class="flow">
+      <div><span>1</span><strong>Notas</strong>Caso ficticio T1</div>
+      <div class="arrow">→</div>
+      <div><span>2</span><strong>Prompt</strong>La app lo arma</div>
+      <div class="arrow">→</div>
+      <div><span>3</span><strong>Tu IA</strong>ChatGPT, Gemini o Claude</div>
+      <div class="arrow">→</div>
+      <div><span>4</span><strong>Revisión</strong>Datos y pendientes</div>
+      <div class="arrow">→</div>
+      <div><span>5</span><strong>Descarga</strong>.txt o PDF para firmar</div>
+    </div>
+
+    <div class="grid">
+      <section>
+        <h2>Paso a paso</h2>
+        <ol>
+          <li>Abre el producto con el botón verde.</li>
+          <li>En la portada, pulsa <strong>«Probar con caso ficticio»</strong> o entra a <strong>Crear un acta</strong> y elige <strong>T1 · Notas completas</strong>.</li>
+          <li>Pulsa <strong>«Generar prompt para IA»</strong> y copia el texto completo.</li>
+          <li>Pégalo en ChatGPT, Gemini o Claude. Copia la respuesta y pégala en el área de respuesta de la app.</li>
+          <li>Revisa fecha, quórum, decisiones y compromisos; descarga el <strong>.txt</strong> o el <strong>PDF para firmar</strong>.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Qué observar</h2>
+        <ul class="check">
+          <li>No inventa asistentes, quórum, votaciones ni fechas.</li>
+          <li>Distingue una propuesta de una decisión aprobada.</li>
+          <li>Deja los datos faltantes como <strong>[PENDIENTE DE CONFIRMAR]</strong>.</li>
+          <li>Advierte si detecta correos, teléfonos o números largos.</li>
+          <li>No firma, aprueba, certifica ni radica documentos.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="note">
+      <strong>Demo en línea = modo manual.</strong> No incluye clave de IA ni <code>.env</code>, para no exponer credenciales. La versión con IA conectada está en el ZIP y requiere Node.js y una clave propia. La ficha y las evidencias están enlazadas arriba.
+    </div>
+
+    <div class="links">
+      <strong>Producto:</strong> <a href="https://faz0u.github.io/agente-comunal-g7/">Agente Comunal</a> ·
+      <strong>Ficha:</strong> <a href="https://faz0u.github.io/agente-comunal-g7/Ficha_Agente_Comunal_G7.pdf">Ficha_Agente_Comunal_G7.pdf</a> ·
+      <strong>Evidencias:</strong> <a href="https://faz0u.github.io/agente-comunal-g7/Evidencias_T1_T2_T5.pdf">Evidencias_T1_T2_T5.pdf</a>
+    </div>
+
+    <div class="foot">
+      <span><strong>Agente Comunal</strong> · JAC Llanadas Centro · Chaguaní, Cundinamarca</span>
+      <span>Hecho con IA · G7 · 26/11/2026</span>
+    </div>
+
+    <div class="screen-only">
+      <button type="button" onclick="window.print()">Imprimir / Guardar como PDF</button>
+    </div>
+  </main>
+</body>
+</html>
